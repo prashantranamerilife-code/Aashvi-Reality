@@ -1,0 +1,70 @@
+                  <a
+                    class="btn rounded-pill text-white px-4 py-2 mx-3 mt-5 btn-snake"
+                    style="border: 2px solid #0000002c; scale: 1.2"
+                    href="#contactus"
+                    
+                  >
+                    Contact Us
+                  </a>
+
+
+
+
+
+
+
+
+/* Contact animation button */
+
+.btn-snake {
+  position: relative;
+  overflow: hidden; /* Important for masking the line */
+  transition: all 0.3s;
+  /* Optional: Background color for contrast */
+  background: #ffffff18;
+  border: none;
+  
+}
+
+/* The snake line container */
+.btn-snake::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(transparent, #d6d8dd42, transparent 30%);
+  animation: rotate 4s linear infinite;
+  animation-play-state: running; 
+
+}
+
+/* The inner filling (maintains button color) */
+.btn-snake::after {
+  content: "";
+  position: absolute;
+  inset: 2px; /* Border thickness */
+  background: #d6d8dd42; /* Same as button color */
+  border-radius: 50rem; /* Same as rounded-pill */
+  transition: all 0.3s;
+  z-index: -20;
+}
+
+/* Run animation on hover */
+.btn-snake:hover::before {
+  animation-play-state: running;
+}
+
+/* Keyframes for rotation */
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Keep text on top of animation */
+.btn-snake span {
+  position: relative;
+  z-index: 1;
+  
+}
